@@ -3699,7 +3699,7 @@
             document.getElementById('val-sub2').innerText = "13";
             document.getElementById('lbl-sub2').innerText = "Cadangan Prog. Baharu";
 
-            const polyList = ['PUO', 'PSA', 'PIS', 'PSAS'];
+            const polyList = ['PUO'];
             const gradData = polyList.map(p => { const v = m.poly_data[p] ? m.poly_data[p].graduates : 0; return p === 'PUO' ? { value: v, itemStyle: { color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [{ offset: 0, color: '#ffc247' }, { offset: 1, color: '#ff8f00' }]), shadowBlur: 10, shadowColor: 'rgba(255,194,71,0.6)' }, label: { color: '#ffc247' } } : v; });   // PUO di kedudukan pertama (data sama)
 
             chartLeft.setOption({
