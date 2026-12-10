@@ -1,0 +1,1 @@
+window.PAKAR_DATA = {"kemaskini": "2026-10-16T13:25:45+00:00", "baris": [{"institusi": "POLITEKNIK UNGKU OMAR (PUO)", "bidang": "AI, IOT, ROBOTIK, AI VISON, TVET", "t": "2026-10-16"}, {"institusi": "PUO", "bidang": "AI VISION", "t": "2026-10-16"}]};
