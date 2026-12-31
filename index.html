@@ -1761,6 +1761,7 @@ body.melawat .projKait{display:none!important}
 .tzModal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(2,4,10,.88);backdrop-filter:blur(6px);padding:16px}
 .tzModal[hidden]{display:none}
 .tzBingkai{position:relative;width:min(1200px,100%,calc((100vh - 90px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
+.tzBingkai.tegak{width:min(100%,calc((100vh - 90px)*9/16));aspect-ratio:9/16}
 .tzBingkai iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tzTutup{position:absolute;top:max(12px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
 
@@ -1878,6 +1879,7 @@ body.melawat .projKait{display:none!important}
           <button type="button" class="btn" data-lanjut><span data-en="Learn more">Ketahui lebih lanjut</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <button type="button" class="tzBtn" id="tzBuka"><span class="tzNew">NEW</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span data-en="Click here to watch the C-TeCH 2027 teaser">Klik di sini untuk tonton teaser C-TeCH 2027</span></button>
+        <button type="button" class="tzBtn" id="tzTahun"><span class="tzNew">2027</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span data-en="Happy New Year 2027 from C-TeCH">Selamat Tahun Baharu 2027 daripada C-TeCH</span></button>
       </div>
       <p class="petik">Pusat perkembangan kepakaran termaju yang memperkasa profesional TVET sebagai penyedia penyelesaian strategik kepada akademia, industri dan komuniti, selari dengan keperluan masa hadapan.</p>
     </div>
@@ -6081,11 +6083,11 @@ const LED = (() => {
 <div class="tzModal" id="tzModal" hidden role="dialog" aria-modal="true" aria-label="C-TeCH 2027 teaser"><button type="button" class="tzTutup" id="tzTutup" aria-label="Close">✕</button><div class="tzBingkai" id="tzBingkai"></div></div>
 <script>
 (function(){var m=document.getElementById('tzModal'),b=document.getElementById('tzBingkai'),o=document.getElementById('tzBuka');if(!m||!o)return;
-  function buka(){b.innerHTML='';var v=document.createElement('video');v.src='teaser/teaser.mp4';v.poster='teaser/poster.jpg';v.playsInline=true;v.setAttribute('playsinline','');v.controls=true;v.preload='auto';
+  function buka(d){var t=d==='tahunbaru';b.classList.toggle('tegak',t);m.setAttribute('aria-label',t?'Happy New Year 2027 from C-TeCH':'C-TeCH 2027 teaser');b.innerHTML='';var v=document.createElement('video');v.src=t?'tahunbaru/tahunbaru2027.mp4':'teaser/teaser.mp4';v.poster=t?'tahunbaru/poster.jpg':'teaser/poster.jpg';v.playsInline=true;v.setAttribute('playsinline','');v.controls=true;v.preload='auto';
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000';b.appendChild(v);m.hidden=false;document.documentElement.style.overflow='hidden';
     var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=false})}
   function tutup(){var v=b.querySelector('video');if(v){try{v.pause()}catch(e){}v.removeAttribute('src');v.load()}m.hidden=true;b.innerHTML='';document.documentElement.style.overflow=''}
-  o.addEventListener('click',buka);document.getElementById('tzTutup').addEventListener('click',tutup);m.addEventListener('click',function(e){if(e.target===m)tutup()});
+  o.addEventListener('click',function(){buka()});var th=document.getElementById('tzTahun');if(th)th.addEventListener('click',function(){buka('tahunbaru')});document.getElementById('tzTutup').addEventListener('click',tutup);m.addEventListener('click',function(e){if(e.target===m)tutup()});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)tutup()})})();
 </script>
 <script>
